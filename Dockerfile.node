@@ -1,0 +1,26 @@
+FROM ubuntu:26.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libbsd0 libboost-chrono1.90.0 libboost-filesystem1.90.0 \
+    libboost-program-options1.90.0 libboost-thread1.90.0 \
+    libdb5.3++t64 libevent-2.1-7t64 libevent-pthreads-2.1-7t64 \
+    libgssapi-krb5-2 libkeyutils1 libkrb5-3 libkrb5support0 \
+    libmd0 libminiupnpc21 libnorm1 libpgm-5.3-0 libsodium23 \
+    libssl3t64 libzmq5 libzstd1 zlib1g ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN groupadd --system --gid 999 kotia && useradd --system --uid 999 --gid kotia --home-dir /data --no-create-home kotia
+COPY --chown=root:root bin/kotiad /usr/local/bin/kotiad
+COPY --chown=root:root bin/kotia-cli /usr/local/bin/kotia-cli
+COPY --chown=root:root docker/kotia.conf /etc/kotia/kotia.conf
+RUN chmod 0755 /usr/local/bin/kotiad /usr/local/bin/kotia-cli \
+    && chmod 0644 /etc/kotia/kotia.conf \
+    && mkdir -p /data && chown kotia:kotia /data \
+    && install -d -m 700 -o kotia -g kotia /rpc \
+    && install -m 600 -o kotia -g kotia /dev/null /rpc/.volume
+
+USER kotia
+VOLUME ["/data"]
+EXPOSE 46174
+ENTRYPOINT ["/usr/local/bin/kotiad", "-datadir=/data", "-conf=/etc/kotia/kotia.conf", "-daemon=0", "-disablewallet"]

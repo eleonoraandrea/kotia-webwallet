@@ -1,0 +1,101 @@
+export const languages = {
+  en: 'English', ru: 'Русский', de: 'Deutsch', es: 'Español', it: 'Italiano',
+};
+
+// Each row follows the order of the language selector.
+const rows = {
+  title: ['Kotia Web Wallet', 'Кошелёк Kotia', 'Kotia Web-Wallet', 'Cartera web de Kotia', 'Kotia Web Wallet'],
+  language: ['Language', 'Язык', 'Sprache', 'Idioma', 'Lingua'],
+  nav: ['Main navigation', 'Основная навигация', 'Hauptnavigation', 'Navegación principal', 'Navigazione principale'],
+  wallet: ['Wallet', 'Кошелёк', 'Wallet', 'Cartera', 'Wallet'],
+  overview: ['Overview', 'Обзор', 'Übersicht', 'Resumen', 'Panoramica'],
+  activity: ['Activity', 'Операции', 'Aktivität', 'Actividad', 'Attività'],
+  receive: ['Receive', 'Получить', 'Empfangen', 'Recibir', 'Ricevi'],
+  backup: ['Backup', 'Резервная копия', 'Sicherung', 'Copia de seguridad', 'Backup'],
+  network: ['Network', 'Сеть', 'Netzwerk', 'Red', 'Rete'],
+  connecting: ['Connecting to the Kotia node…', 'Подключение к узлу Kotia…', 'Verbindung zum Kotia-Knoten wird hergestellt …', 'Conectando con el nodo Kotia…', 'Connessione al nodo Kotia…'],
+  workspace: ['Your wallet', 'Ваш кошелёк', 'Dein Wallet', 'Tu cartera', 'Il tuo wallet'],
+  lock: ['Lock wallet', 'Закрыть кошелёк', 'Wallet sperren', 'Bloquear cartera', 'Blocca wallet'],
+  open: ['Open a Kotia wallet', 'Открыть кошелёк Kotia', 'Kotia-Wallet öffnen', 'Abrir una cartera Kotia', 'Apri un wallet Kotia'],
+  intro: ['Create a wallet or restore one on this device. Your recovery phrase stays in the browser.', 'Создайте или восстановите кошелёк на этом устройстве. Фраза восстановления остаётся в браузере.', 'Erstelle oder stelle ein Wallet auf diesem Gerät wieder her. Deine Wiederherstellungsphrase bleibt im Browser.', 'Crea o restaura una cartera en este dispositivo. La frase de recuperación permanece en el navegador.', 'Crea un wallet o ripristinane uno su questo dispositivo. La frase di recupero resta nel browser.'],
+  newWallet: ['Create wallet', 'Создать кошелёк', 'Wallet erstellen', 'Crear cartera', 'Crea wallet'],
+  restore: ['Restore from seed', 'Восстановить по фразе', 'Mit Seed wiederherstellen', 'Restaurar con frase', 'Ripristina da seed'],
+  seedLabel: ['Recovery phrase (BIP39, English words)', 'Фраза восстановления (BIP39, английские слова)', 'Wiederherstellungsphrase (BIP39, englische Wörter)', 'Frase de recuperación (BIP39, palabras en inglés)', 'Frase di recupero (BIP39, parole inglesi)'],
+  chooseFile: ['Backup file (.json)', 'Файл резервной копии (.json)', 'Sicherungsdatei (.json)', 'Archivo de copia (.json)', 'File di backup (.json)'],
+  restoreJson: ['Import JSON backup', 'Импортировать JSON', 'JSON-Sicherung importieren', 'Importar copia JSON', 'Importa backup JSON'],
+  seedHeading: ['Save your recovery phrase', 'Сохраните фразу восстановления', 'Sichere deine Wiederherstellungsphrase', 'Guarda tu frase de recuperación', 'Salva la frase di recupero'],
+  seedWarning: ['Write down the words in order or export a JSON backup. Anyone with these words can spend your KOT.', 'Запишите слова по порядку или экспортируйте копию JSON. Любой, кто знает эти слова, может потратить ваши KOT.', 'Schreibe die Wörter in der richtigen Reihenfolge auf oder exportiere eine JSON-Sicherung. Wer diese Wörter kennt, kann deine KOT ausgeben.', 'Anota las palabras en orden o exporta una copia JSON. Cualquiera que las conozca puede gastar tus KOT.', 'Annota le parole in ordine o esporta un backup JSON. Chi conosce queste parole può spendere i tuoi KOT.'],
+  confirmBackup: ['I have saved my backup', 'Я сохранил резервную копию', 'Ich habe meine Sicherung gespeichert', 'He guardado mi copia', 'Ho salvato il backup'],
+  exportJson: ['Export JSON', 'Экспортировать JSON', 'JSON exportieren', 'Exportar JSON', 'Esporta JSON'],
+  cancel: ['Cancel', 'Отмена', 'Abbrechen', 'Cancelar', 'Annulla'],
+  available: ['Available balance', 'Доступный баланс', 'Verfügbarer Betrag', 'Saldo disponible', 'Saldo disponibile'],
+  immature: ['{amount} KOT maturing', '{amount} KOT ожидают созревания', '{amount} KOT noch nicht verfügbar', '{amount} KOT en maduración', '{amount} KOT in maturazione'],
+  send: ['Send', 'Отправить', 'Senden', 'Enviar', 'Invia'],
+  addressHeading: ['Receive KOT', 'Получение KOT', 'KOT empfangen', 'Recibir KOT', 'Ricevi KOT'],
+  addressHelp: ['Share this Kotia address to receive funds. It starts with K on the main network.', 'Поделитесь этим адресом Kotia для получения средств. В основной сети он начинается с K.', 'Teile diese Kotia-Adresse, um Guthaben zu empfangen. Im Hauptnetz beginnt sie mit K.', 'Comparte esta dirección Kotia para recibir fondos. En la red principal empieza por K.', 'Condividi questo indirizzo Kotia per ricevere fondi. Sulla rete principale inizia con K.'],
+  copy: ['Copy address', 'Копировать адрес', 'Adresse kopieren', 'Copiar dirección', 'Copia indirizzo'],
+  copied: ['Address copied.', 'Адрес скопирован.', 'Adresse kopiert.', 'Dirección copiada.', 'Indirizzo copiato.'],
+  cashAddress: ['CashAddr format', 'Формат CashAddr', 'CashAddr-Format', 'Formato CashAddr', 'Formato CashAddr'],
+  copyCash: ['Copy CashAddr', 'Копировать CashAddr', 'CashAddr kopieren', 'Copiar CashAddr', 'Copia CashAddr'],
+  qrLabel: ['Receive QR code', 'QR-код для получения', 'QR-Code zum Empfangen', 'Código QR para recibir', 'QR per ricevere'],
+  themeDark: ['Dark theme', 'Тёмная тема', 'Dunkles Design', 'Tema oscuro', 'Tema scuro'],
+  themeLight: ['Light theme', 'Светлая тема', 'Helles Design', 'Tema claro', 'Tema chiaro'],
+  copyError: ['Could not copy. Select the address and copy it manually.', 'Не удалось скопировать. Выделите адрес и скопируйте вручную.', 'Kopieren fehlgeschlagen. Markiere die Adresse und kopiere sie manuell.', 'No se pudo copiar. Selecciona la dirección y cópiala manualmente.', 'Copia non riuscita. Seleziona e copia l’indirizzo manualmente.'],
+  sendHeading: ['Send KOT', 'Отправить KOT', 'KOT senden', 'Enviar KOT', 'Invia KOT'],
+  recipient: ['Kotia recipient address', 'Адрес получателя Kotia', 'Kotia-Empfängeradresse', 'Dirección Kotia del destinatario', 'Indirizzo Kotia destinatario'],
+  amount: ['Amount in KOT', 'Сумма в KOT', 'Betrag in KOT', 'Importe en KOT', 'Importo in KOT'],
+  max: ['Max', 'Макс.', 'Max', 'Máx.', 'Max'],
+  sendAvailable: ['Available: {amount} KOT', 'Доступно: {amount} KOT', 'Verfügbar: {amount} KOT', 'Disponible: {amount} KOT', 'Disponibile: {amount} KOT'],
+  review: ['Review amount and fee', 'Проверить сумму и комиссию', 'Betrag und Gebühr prüfen', 'Revisar importe y comisión', 'Controlla importo e commissione'],
+  confirmSend: ['Confirm and broadcast', 'Подтвердить и отправить', 'Bestätigen und übertragen', 'Confirmar y transmitir', 'Conferma e trasmetti'],
+  payment: ['Send {amount} KOT to {address}. Fee: {fee} KOT.', 'Отправить {amount} KOT на {address}. Комиссия: {fee} KOT.', '{amount} KOT an {address} senden. Gebühr: {fee} KOT.', 'Enviar {amount} KOT a {address}. Comisión: {fee} KOT.', 'Invii {amount} KOT a {address}. Commissione: {fee} KOT.'],
+  fee: ['Fee', 'Комиссия', 'Gebühr', 'Comisión', 'Commissione'],
+  total: ['Total', 'Итого', 'Gesamt', 'Total', 'Totale'],
+  history: ['Confirmed activity', 'Подтверждённые операции', 'Bestätigte Aktivität', 'Actividad confirmada', 'Attività confermata'],
+  refresh: ['Refresh', 'Обновить', 'Aktualisieren', 'Actualizar', 'Aggiorna'],
+  incoming: ['Received', 'Получено', 'Empfangen', 'Recibido', 'Ricevuti'],
+  outgoing: ['Sent', 'Отправлено', 'Gesendet', 'Enviado', 'Inviati'],
+  block: ['Block {number}', 'Блок {number}', 'Block {number}', 'Bloque {number}', 'Blocco {number}'],
+  empty: ['No confirmed transactions in the node index.', 'В индексе узла нет подтверждённых операций.', 'Keine bestätigten Transaktionen im Knotenindex.', 'No hay transacciones confirmadas en el índice del nodo.', 'Nessuna operazione confermata nell’indice del nodo.'],
+  manage: ['Wallet backup', 'Резервная копия кошелька', 'Wallet-Sicherung', 'Copia de la cartera', 'Backup del wallet'],
+  backupWarning: ['The JSON file is not encrypted. It contains your seed. Keep it offline and never share it.', 'Файл JSON не зашифрован и содержит фразу. Храните его офлайн и никому не передавайте.', 'Die JSON-Datei ist unverschlüsselt und enthält deinen Seed. Bewahre sie offline auf und teile sie nicht.', 'El archivo JSON no está cifrado y contiene tu frase. Guárdalo sin conexión y no lo compartas.', 'Il file JSON non è cifrato: contiene il seed. Conservalo offline e non condividerlo.'],
+  exportConfirm: ['Download an unencrypted file containing your recovery phrase?', 'Скачать незашифрованный файл с фразой восстановления?', 'Unverschlüsselte Datei mit deiner Wiederherstellungsphrase herunterladen?', '¿Descargar un archivo sin cifrar con tu frase de recuperación?', 'Scaricare un file non cifrato contenente la frase di recupero?'],
+  footer: ['Single-key wallet · transactions are signed in your browser.', 'Кошелёк с одним ключом · операции подписываются в браузере.', 'Wallet mit einem Schlüssel · Transaktionen werden im Browser signiert.', 'Cartera de una sola clave · las transacciones se firman en el navegador.', 'Wallet a chiave singola · la firma avviene nel browser.'],
+  main: ['Kotia mainnet', 'Основная сеть Kotia', 'Kotia-Mainnet', 'Red principal Kotia', 'Kotia mainnet'],
+  regtest: ['Test network', 'Тестовая сеть', 'Testnetz', 'Red de pruebas', 'Rete di prova'],
+  peerCount: ['Peers: {peers}', 'Узлов: {peers}', 'Peers: {peers}', 'Pares: {peers}', 'Peer: {peers}'],
+  paused: ['Sending paused', 'Отправка приостановлена', 'Senden pausiert', 'Envíos en pausa', 'Invio sospeso'],
+  sync: ['{network} · Syncing: index {index}, node {blocks} / {headers}. Balance and activity may be incomplete; sending is paused.', '{network} · Синхронизация: индекс {index}, узел {blocks} / {headers}. Баланс и операции могут быть неполными; отправка приостановлена.', '{network} · Synchronisierung: Index {index}, Knoten {blocks} / {headers}. Kontostand und Aktivität können unvollständig sein; Senden pausiert.', '{network} · Sincronización: índice {index}, nodo {blocks} / {headers}. El saldo y la actividad pueden estar incompletos; los envíos están en pausa.', '{network} · Sincronizzazione: indice {index}, nodo {blocks} / {headers}. Saldo e attività possono essere incompleti; invio sospeso.'],
+  offline: ['The Kotia node is unavailable. Balance and activity may be incomplete.', 'Узел Kotia недоступен. Баланс и операции могут быть неполными.', 'Der Kotia-Knoten ist nicht erreichbar. Kontostand und Aktivität können unvollständig sein.', 'El nodo Kotia no está disponible. El saldo y la actividad pueden estar incompletos.', 'Nodo Kotia non disponibile. Saldo e attività possono essere incompleti.'],
+  invalidSeed: ['Invalid BIP39 phrase. Check the words and their order.', 'Недействительная фраза BIP39. Проверьте слова и их порядок.', 'Ungültige BIP39-Phrase. Prüfe Wörter und Reihenfolge.', 'Frase BIP39 no válida. Comprueba las palabras y su orden.', 'Frase BIP39 non valida. Controlla parole e ordine.'],
+  invalidJson: ['The file is not valid JSON.', 'Файл не является корректным JSON.', 'Die Datei enthält kein gültiges JSON.', 'El archivo no es un JSON válido.', 'Il file non è un JSON valido.'],
+  invalidBackup: ['Unrecognized Kotia Web Wallet backup.', 'Неизвестный формат копии Kotia Web Wallet.', 'Unbekanntes Sicherungsformat für Kotia Web Wallet.', 'Copia de Kotia Web Wallet no reconocida.', 'Formato backup Kotia Web Wallet non riconosciuto.'],
+  wrongNetwork: ['The backup belongs to a different Kotia network.', 'Копия относится к другой сети Kotia.', 'Die Sicherung gehört zu einem anderen Kotia-Netzwerk.', 'La copia pertenece a otra red Kotia.', 'Il backup appartiene a un’altra rete Kotia.'],
+  wrongAddress: ['The backup address does not match the recovery phrase.', 'Адрес копии не соответствует фразе восстановления.', 'Die Adresse der Sicherung passt nicht zur Wiederherstellungsphrase.', 'La dirección de la copia no coincide con la frase de recuperación.', 'L’indirizzo nel backup non corrisponde alla frase di recupero.'],
+  fileSize: ['Select a JSON backup no larger than 16 KB.', 'Выберите копию JSON размером не более 16 КБ.', 'Wähle eine JSON-Sicherung mit höchstens 16 KB.', 'Selecciona una copia JSON de hasta 16 KB.', 'Seleziona un backup JSON di massimo 16 KB.'],
+  invalidAddress: ['Enter a valid address for this Kotia network.', 'Введите действительный адрес этой сети Kotia.', 'Gib eine gültige Adresse für dieses Kotia-Netzwerk ein.', 'Introduce una dirección válida para esta red Kotia.', 'Inserisci un indirizzo valido per questa rete Kotia.'],
+  invalidAmount: ['Enter a valid amount with at most eight decimal places.', 'Введите допустимую сумму с точностью до восьми знаков после запятой.', 'Gib einen gültigen Betrag mit höchstens acht Nachkommastellen ein.', 'Introduce un importe válido con un máximo de ocho decimales.', 'Inserisci un importo valido con al massimo otto decimali.'],
+  minimum: ['The minimum amount for this transaction is {amount} KOT.', 'Минимальная сумма этой операции — {amount} KOT.', 'Der Mindestbetrag für diese Transaktion beträgt {amount} KOT.', 'El importe mínimo de esta transacción es {amount} KOT.', 'L’importo minimo per questo invio è {amount} KOT.'],
+  funds: ['Insufficient confirmed balance including fees (up to 80 inputs per payment).', 'Недостаточно подтверждённых средств с учётом комиссии (до 80 входов на платёж).', 'Nicht genügend bestätigtes Guthaben inklusive Gebühren (bis zu 80 Eingänge pro Zahlung).', 'Saldo confirmado insuficiente, incluida la comisión (hasta 80 entradas por pago).', 'Saldo confermato insufficiente, commissioni incluse (massimo 80 input per invio).'],
+  stale: ['The payment preview expired. Prepare the payment again.', 'Срок проверки платежа истёк. Подготовьте платёж заново.', 'Die Zahlungsübersicht ist abgelaufen. Bereite die Zahlung erneut vor.', 'La vista previa ha caducado. Prepara el pago de nuevo.', 'Riepilogo scaduto. Prepara di nuovo il pagamento.'],
+  sent: ['Transaction broadcast: {txid}. It will appear in Activity after confirmation.', 'Операция отправлена: {txid}. После подтверждения она появится в списке операций.', 'Transaktion übertragen: {txid}. Sie erscheint nach Bestätigung unter Aktivität.', 'Transacción transmitida: {txid}. Aparecerá en Actividad cuando se confirme.', 'Transazione trasmessa: {txid}. Comparirà nell’attività dopo la conferma.'],
+  invalid: ['Invalid request.', 'Некорректный запрос.', 'Ungültige Anfrage.', 'Solicitud no válida.', 'Richiesta non valida.'],
+  rate: ['Too many requests. Try again shortly.', 'Слишком много запросов. Повторите попытку чуть позже.', 'Zu viele Anfragen. Versuche es gleich erneut.', 'Demasiadas solicitudes. Vuelve a intentarlo en breve.', 'Troppe richieste. Riprova tra poco.'],
+  wait: ['Sending is unavailable until synchronization completes.', 'Отправка недоступна до завершения синхронизации.', 'Senden ist erst nach der Synchronisierung verfügbar.', 'Los envíos no están disponibles hasta que termine la sincronización.', 'Invio non disponibile: attendi la sincronizzazione.'],
+  spent: ['These inputs are no longer available. Refresh the wallet.', 'Эти входы больше недоступны. Обновите кошелёк.', 'Diese Eingänge sind nicht mehr verfügbar. Aktualisiere das Wallet.', 'Estas entradas ya no están disponibles. Actualiza la cartera.', 'Gli input non sono più disponibili. Aggiorna il wallet.'],
+  rejected: ['The node did not confirm the broadcast. Check your activity before retrying.', 'Узел не подтвердил отправку. Проверьте операции перед повторной попыткой.', 'Der Knoten hat die Übertragung nicht bestätigt. Prüfe die Aktivität, bevor du es erneut versuchst.', 'El nodo no confirmó la transmisión. Comprueba la actividad antes de reintentar.', 'Il nodo non ha confermato l’invio. Controlla l’attività prima di riprovare.'],
+  unavailable: ['Wallet service temporarily unavailable. Try again shortly.', 'Кошелёк временно недоступен. Повторите попытку позже.', 'Wallet-Dienst vorübergehend nicht verfügbar. Versuche es später erneut.', 'El servicio de cartera no está disponible temporalmente. Inténtalo más tarde.', 'Servizio wallet temporaneamente non disponibile. Riprova tra poco.'],
+};
+
+export function translate(lang, key, values = {}) {
+  const index = Math.max(0, Object.keys(languages).indexOf(lang));
+  return (rows[key]?.[index] ?? rows.unavailable[index]).replace(/\{(\w+)\}/g, (_, name) => values[name] ?? '');
+}
+
+export class WalletError extends Error {
+  constructor(code, values) {
+    super(code);
+    this.code = code;
+    this.values = values;
+  }
+}

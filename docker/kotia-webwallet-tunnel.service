@@ -1,0 +1,13 @@
+[Unit]
+Description=Cloudflare Tunnel for webwallet.kotia.cash (IVPN split tunnel)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/mnt/lavoro/top/webwallet
+ExecStart=/usr/bin/ivpn exclude /usr/local/bin/cloudflared tunnel --no-autoupdate --protocol http2 --metrics 127.0.0.1:20241 --config docker/cloudflared.yml --credentials-file secrets/cloudflared.json run
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

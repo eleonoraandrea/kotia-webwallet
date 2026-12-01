@@ -1,0 +1,85 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    network_mode: service:kotiad
+    depends_on:
+      kotiad:
+        condition: service_healthy
+        restart: true
+    environment:
+      PUBLIC_ORIGIN: https://webwallet.kotia.cash
+      WEB_DATA: /wallet-data
+      RPC_URL: http://127.0.0.1:46173
+      ENABLE_SEND: "${ENABLE_SEND:-1}"
+    volumes:
+      - wallet-data:/wallet-data
+      - rpc-cookie:/rpc:ro
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+
+  kotiad:
+    build:
+      context: .
+      dockerfile: Dockerfile.node
+    restart: unless-stopped
+    volumes:
+      - kotia-data:/data
+      - rpc-cookie:/rpc
+    ports:
+      - "127.0.0.1:4321:4321"
+      - "46174:46174/tcp"
+    networks:
+      p2p: {}
+    healthcheck:
+      test: ["CMD", "kotia-cli", "-datadir=/data", "-rpccookiefile=/rpc/.cookie", "getblockcount"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    stop_grace_period: 2m
+
+  cloudflared:
+    profiles: ["tunnel"]
+    image: cloudflare/cloudflared:2026.11.2
+    user: "1000:1000"
+    network_mode: host
+    command:
+      - tunnel
+      - --no-autoupdate
+      - --protocol
+      - http2
+      - --metrics
+      - 127.0.0.1:20241
+      - --config
+      - /etc/cloudflared/config.yml
+      - --credentials-file
+      - /etc/cloudflared/credentials.json
+      - run
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_started
+    volumes:
+      - ./secrets/cloudflared.json:/etc/cloudflared/credentials.json:ro
+      - ./docker/cloudflared.yml:/etc/cloudflared/config.yml:ro
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  p2p:
+    name: kotia-p2p
+
+volumes:
+  kotia-data:
+    name: kotia-webwallet-data
+  rpc-cookie:
+  wallet-data:

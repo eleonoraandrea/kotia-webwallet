@@ -1,0 +1,7 @@
+tunnel: 4926dcf4-048e-45b6-a90b-4e47749d7631
+no-autoupdate: true
+
+ingress:
+  - hostname: webwallet.kotia.cash
+    service: http://127.0.0.1:4321
+  - service: http_status:404
